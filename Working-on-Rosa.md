@@ -152,7 +152,7 @@ export PS1="\[\e[0m\e[\e[1;30m\] meren (\u) @ \[\033[01;31m\]ROSA \[\033[0m\] ::
 ```
 
 Which initializes anvi'o dev after every login automatically, and changes the terminal prompt to this:
-<img width="4096" height="380" alt="image" src="https://github.com/user-attachments/assets/72876464-e2c8-4e00-9884-bedab5c49e2e" />
+<img width="4096" alt="image" src="https://github.com/user-attachments/assets/72876464-e2c8-4e00-9884-bedab5c49e2e" />
 
 If you don't have a `~/.mybashrc` file in your home directory, it's OK. Everything will continue working.
 
