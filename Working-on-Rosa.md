@@ -166,11 +166,11 @@ Here is what the terminal prompt looks like after loading the [lab anvi'o-dev](#
 
 One of the bells and whistles found in the dotfiles is a `snake` function that runs `anvi-run-workflow` with "clusterize inception" (see: [Using anvi-run-workflow on Rosa](#Using-anvi-run-workflow-on-Rosa)) by opening the command template in your editor for option adjustment and then running the command upon completion. Here, the terminal is waiting for the command to be edited (in my default editor, VS Code):
 
-<img width="708" height="973" alt="Screenshot 2025-12-02 at 2 10 03 PM" src="https://github.com/user-attachments/assets/83bcad9e-7cbd-4d3e-ab47-383ecaec5a40" />
+<img width="708" height="973" alt="image" src="https://github.com/user-attachments/assets/0a4c7d29-e65f-4601-9f19-bca5328d01af" />
 
 After editing, saving the temp file, and closing the editor, the terminal asks for confirmation that you would like to run the command:
 
-<img width="695" height="596" alt="Screenshot 2025-12-02 at 2 15 59 PM" src="https://github.com/user-attachments/assets/dfcc7456-2e06-405a-bb4c-4804a16f7967" />
+<img width="695" height="596"  alt="image" src="https://github.com/user-attachments/assets/a8158d5c-59e3-4534-8b17-48a9b4f329f5" />
 
 Other "edit-run" commands like `snake` can easily be created using the `editrun` helper function in `.bash_utils`, emulating the `snake` function defined in that file.
 
