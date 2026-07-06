@@ -162,7 +162,7 @@ Sam put dotfiles that he uses in `/fs/s6k/groups/agecodatasci/ROSA_DOTFILES/SAM_
 
 Here is what the terminal prompt looks like after loading the [lab anvi'o-dev](#anvio-dev) environment and changing to the anvi'o root directory, with the virtual environment section automatically added to the prompt upon conda activation and removed from the prompt upon deactivation, and the git section incorporated into the prompt when in a directory with a git repo:
 
-<img width="923" height="37" alt="Screenshot 2025-12-02 at 2 33 07 PM" src="https://github.com/user-attachments/assets/dde80834-4a20-4766-96e2-78357e4103f2" />
+<img width="923" height="37" alt="image" src="https://github.com/user-attachments/assets/30a37dda-012d-4ed1-8d6d-002bb061233a" />
 
 One of the bells and whistles found in the dotfiles is a `snake` function that runs `anvi-run-workflow` with "clusterize inception" (see: [Using anvi-run-workflow on Rosa](#Using-anvi-run-workflow-on-Rosa)) by opening the command template in your editor for option adjustment and then running the command upon completion. Here, the terminal is waiting for the command to be edited (in my default editor, VS Code):
 
