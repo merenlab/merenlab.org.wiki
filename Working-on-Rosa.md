@@ -732,8 +732,7 @@ tar -zxvf my_archive.tar.gz
 
 Mounting ROSA on your laptop means that you will be able to directly access files from specific directories from your file system on your computer. Like that:
 
-<img width="413" alt="Screenshot 2024-02-20 at 10 49 49" src="https://github.com/merenlab/lab-fiesta/assets/10922896/f9ab502f-6c9d-4527-b8a3-22a368913508">
-
+<img width="413" alt="image" src="https://github.com/user-attachments/assets/7b16e567-9c36-41f6-ab66-a270f93c7d03" />
 
 To do that, on a Mac computer you simply have to open the file manger Finder and press `cmd + k`.
 From there you can choose to mount you own work directory (different than the work directory that we share as a group):
@@ -771,21 +770,21 @@ Then log on the university cloud system: cloudstorage.uni-oldenburg.de
 
 Go to setting (click on your profile icon, top right corner), and select the "external storage" panel.
 From there, you can enter the following info. Note the entry on the right that says "ROSA_SHARE": this should match your folder in your home directory on ROSA.
-<img width="1422" alt="Screenshot 2024-02-20 at 10 26 30" src="https://github.com/merenlab/lab-fiesta/assets/10922896/4ca40ce0-b470-40dd-9981-790b25a64189">
 
+<img width="1422" alt="image" src="https://github.com/user-attachments/assets/62cc245d-2fa8-47b2-9f3c-8100aea3ba93" />
 
 If everything worked so far, you are golden. You can now copy the final your final contig.db to your shared folder and create a link from NextCloud to share it with your collaborator:
 ```bash
 cp /fs/s6k/groups/agecodatasci/PROJECT/MY_NEW_COOL_IDEA/contigs.db ~/ROSA_SHARE
 ```
-<img width="1422" alt="Screenshot 2024-02-20 at 10 40 18" src="https://github.com/merenlab/lab-fiesta/assets/10922896/ed518912-3700-4bb7-b1f9-85520fc8404f">
+<img width="1422" alt="image" src="https://github.com/user-attachments/assets/600ef39e-5691-4047-9b53-23c94dc2cf96" />
 
 We also have a directory to share files directly from our group directory. Everyone can also mount this location to their nextcloud to generate/manage download links. The idea is the same as above, the only think that changes it the "Share" which is "groups", and the remote folder which is "agecodatasci/ROSA_SHARE_NEXTCLOUD":
 
-<img width="911" height="380" alt="image" src="https://github.com/user-attachments/assets/02ded923-8e20-476d-81d4-08ac0a1e4615" />
+<img width="911" height="380" alt="image" src="https://github.com/user-attachments/assets/06a375b2-7a19-4c6b-8cb8-7ffc3d7d67d3" />
 
 Don't forget to enable sharing:
-<img width="911" height="453" alt="image" src="https://github.com/user-attachments/assets/6cc04db5-dcd8-4c39-a9e0-27e7e4ca3a81" />
+<img width="911" height="453" alt="image" src="https://github.com/user-attachments/assets/8daaae5e-6809-4066-b2a7-f240fe5b6742" />
 
 Now navigate back to your main next cloud page to the External storage tab on the left. From any of the shared directories, you can create links to share with collaborators. For this they seem to need to be files (from Katy please correct me if I am wrong!) and you click on the plus person icon on the right of the folder to generate an external share for a public link. 
 
@@ -1262,16 +1261,15 @@ Go to [Contents](#Contents)
 It can be requested on the Serviceportal website https://servicedesk.uni-oldenburg.de/tas/public/ssp/
 
 After login the request form can be found by:
+<img width="975" height="575" alt="image" src="https://github.com/user-attachments/assets/eb7324bc-0f67-4019-8c08-a220f7cc1248" />
 
-<img width="975" height="575" alt="Image" src="https://github.com/user-attachments/assets/6789c9f6-639a-4446-82df-35632a753973" />
+<img width="979" height="853" alt="image" src="https://github.com/user-attachments/assets/9ee89bf1-cf8d-4a6a-ae5a-9fca54bad1f4" />
 
-<img width="979" height="853" alt="Image" src="https://github.com/user-attachments/assets/0c0e55e7-0a94-4bfa-89df-e605b0f49b93" />
-
-<img width="971" height="756" alt="Image" src="https://github.com/user-attachments/assets/6e8866f1-4cba-47c3-9032-fdd2dd54536d" />
+<img width="971" height="756" alt="image" src="https://github.com/user-attachments/assets/4ae8e863-e0be-496f-8f47-1f60c2bba8f4" />
 
 For a development server check these options:
 
-<img width="975" height="856" alt="Image" src="https://github.com/user-attachments/assets/a7e4aa25-5e31-41d3-b936-2b09fb456e19" />
+<img width="975" height="856" alt="image" src="https://github.com/user-attachments/assets/a917d39c-3c1f-464a-be4e-740e8a09594c" />
 
 ---
 
