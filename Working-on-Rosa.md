@@ -889,6 +889,8 @@ done
 
 In other words, create a bash loop where you `clusterize` what is looped through.
 
+There is a group job limit, this is called the "MaxJobsPerAccount" listed as the reason for queued jobs. We have a maximum job allowance of 250 jobs, so if you _really_ want to submit a lot of jobs please consider using an array to allow other members of the group to still use ROSA. 
+
 Go to [Contents](#Contents)
 
 ### Submit jobs to the large memory node
