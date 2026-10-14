@@ -1254,6 +1254,43 @@ tail -f <JOBNAME>.log
 
 You can press `CTRL-C` anytime and move on with your day. Your jobs and the job that runs your jobs will be moving on happily (until they don't (in which case you will hopefully get an email)).
 
+### Workflows with GPU jobs
+
+Some workflow rules need a GPU, for instance the structure prediction rules that run ColabFold (`colabfold_predict`, or `anvi_gen_structure_database` when its `--engine` is `colabfold`). These rules declare how many GPUs they need through the snakemake resource `gpu`, and you can pass that number to `clusterize` with its `-g` flag, which books the GPUs for the job (`-g=0` means no GPU).
+
+Only the rules that need a GPU declare a `gpu` resource, so you also need to give every other rule a default value of 0 with `--default-resources gpu=0`. Without it, snakemake cannot fill in `-g={resources.gpu}` for these rules and stops before submitting any job.
+
+GPU jobs should also go to the GPU partition, and only GPU jobs. You can do that with a custom `partition` resource: `--default-resources` sets the standard partition for every rule, and `--set-resources` sets the GPU partition for the rules that need a GPU. `clusterize` then receives it with `-p={resources.partition}`:
+
+```
+clusterize "anvi-run-workflow -w <WORKFLOW_NAME> \
+                  -c <CONFIG_JSON> \
+                  --additional-params \
+                    --cluster \
+                        \"clusterize \
+                            -j={rule} \
+                            -o={log} \
+                            -c={threads} \
+                            -g={resources.gpu} \
+                            -p={resources.partition} \
+                            -x\" \
+                        --default-resources gpu=0 partition=mpcs_hifmb.p \
+                        --set-resources colabfold_predict:partition=mpcg.p \
+                        --jobs <MAX_JOBS_IN_PARALLEL> \
+                        --resources nodes=<MAX_TOTAL_THREADS> gpu=<MAX_TOTAL_GPUS> \
+                        --latency-wait 100" \
+           --job-name <JOBNAME> \
+           --dont-add-random-string-to-job-name-and-outputs \
+           --mail-user <USERNAME@uni-oldenburg.de> \
+           --mail-type ALL
+```
+
+A few things to keep in mind:
+
+* List under `--set-resources` only the rules that actually use a GPU in your config. For structure prediction, that is `colabfold_predict` when `split_msa_and_predict` is `true`, or `anvi_gen_structure_database` when ColabFold runs in a single step (`--set-resources anvi_gen_structure_database:partition=mpcg.p`). With MODELLER, `anvi_gen_structure_database` does not need a GPU and should stay on the standard partition.
+* Write `--resources` in full, not `--resource`. Snakemake accepts both, but anvi'o only recognizes the full spelling, and otherwise adds its own `--resources nodes=...`, which silently replaces your value.
+* `gpu=<MAX_TOTAL_GPUS>` in `--resources` works like `nodes=`, but for GPUs: it is the total number of GPUs that all running jobs may book at once. Since each GPU job books one GPU by default, it is also the maximum number of GPU jobs in the queue at the same time. Please keep it reasonable, the GPU partition is shared with everyone.
+
 Go to [Contents](#Contents)
 
 # Setting up a virtual server on ROSA
