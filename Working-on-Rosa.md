@@ -17,6 +17,7 @@ Then why do we need a separate wiki page? For some quality of life improvement a
 - [How to download sequencing datasets (public or private)](#How-to-download-sequencing-datasets-public-or-private)
 - [Directory structure](#Directory-structure)
 - [Transfer files from and to ROSA](#transfer-file-from-and-to-ROSA)
+  - [Send data with Globus](#Send-data-with-Globus)
 - [Working on ROSA](#Working-on-Rosa)
   - [Clusterize](#Clusterize)
 - [Manage conda environments/software](#Manage-conda-environmentssoftware)
@@ -796,6 +797,70 @@ Then you can use `curl` and co.:
 ```bash
 curl -L https://cloud.uol.de/public.php/dav/files/XXXXXXXX -o file.whatever
 ```
+
+## Send data with Globus
+
+Some institutes ask you to send (large) datasets with [Globus](https://www.globus.org/). Globus moves data between "endpoints". The other institute usually has a proper one, but the UOL does not: our university shows up in the Globus login list, but logging in with it fails. The workaround is to log in to Globus with your personal account (e.g. your ORCID) and turn ROSA into your own personal endpoint with Globus Connect Personal (GCP).
+
+The overall plan:
+1. Setup a personal endpoint on ROSA (only once).
+2. Tell GCP which directories Globus is allowed to see.
+3. Start the endpoint on a computing node with `clusterize` and keep it running during the transfer.
+4. Start and monitor the transfer from the Globus website.
+
+### Step 1. Setup your personal endpoint
+
+This step is interactive, so do it directly on the login node (it is very light):
+```bash
+module load GlobusConnectPersonal/3.2.7
+globusconnectpersonal -setup
+```
+Since there is no graphical interface, GCP gives you a URL to open in the browser of your computer. Log in to Globus (e.g. with ORCID), copy the code you get back into your terminal, and give a name to your endpoint (for instance `rosa-abcd1234`).
+
+The configuration is stored in `~/.globusonline/lta/`. Since your home directory is accessible from all the nodes, the endpoint can then be started from any computing node.
+
+### Step 2. Choose which directories Globus can access
+
+By default, Globus can only see your home directory. You can change that by editing the file `~/.globusonline/lta/config-paths`. Each line is `<path>,<sharing flag>,<read/write flag>`, so to add a project directory in read-only mode (all you need to send data):
+```
+~/,0,1
+/fs/s6k/groups/agecodatasci/PROJECTS/MY_NEW_COOL_IDEA/,0,0
+```
+
+If you edit this file while the endpoint is running, you need to restart it (see below).
+
+If you only want to send part of a directory (some files or sub-directories should not be sent), the easiest is to make a copy of that directory with hard links, then remove what you don't want from that copy:
+```bash
+cp -al MY_DATA MY_DATA_TO_SEND
+rm -r MY_DATA_TO_SEND/subdir/do_not_send
+```
+`cp -al` does not duplicate the data: it is instantaneous and takes virtually no space. Removing files from the copy does not affect the original. But do **not** modify files in the copy, as they are the same files as the original. Don't use symlinks for this, Globus does not play well with them. Remove the copy once the transfer is done.
+
+### Step 3. Start the endpoint with clusterize
+
+The endpoint must be running during the whole transfer, so we send it to a computing node (they all have internet access) instead of running it on the login node:
+```bash
+clusterize "module load GlobusConnectPersonal/3.2.7 && globusconnectpersonal -start" -n 1 -t 2-00:00:00 -o globus_endpoint
+```
+`globusconnectpersonal -start` runs until the job is killed, so adjust the time limit `-t` to the size of your transfer. If the job stops before the transfer is complete, Globus will pause the transfer and resume it once you start the endpoint again. Only run one endpoint at a time.
+
+If your endpoint does not show up as connected, add `-debug` to the start command and check the job's log files.
+
+### Step 4. Transfer your data from the website
+
+Log in to [app.globus.org](https://app.globus.org) with the same account you used in Step 1 and go to the "File Manager":
+- on one side, search for your endpoint (`rosa-abcd1234`) and navigate to the data you want to send,
+- on the other side, search for the collection of the other institute and navigate to the destination directory,
+- select what you want to send and click "Start".
+
+You can follow the progress in the "Activity" tab, and you will get an email when the transfer is done. You can then kill the clusterize job to stop the endpoint (`scancel <job_id>`).
+
+A few things to keep in mind:
+* The other institute needs to give your Globus identity (the one you logged in with) access to their collection, with write permission. Ask them before you start.
+* The destination should be an institutional endpoint. Transfers between two personal endpoints require a paid Globus subscription.
+* Globus is slow with many small files. If that's your case, consider compressing them into an archive first (see [scp](#scp)).
+
+Go to [Contents](#Contents)
 
 
 
